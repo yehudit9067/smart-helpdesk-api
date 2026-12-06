@@ -19,11 +19,11 @@ export function create({ name, description }) {
   return category;
 }
 
-export function update(id, { name, description }) {
+export function update(id, data) {
   const index = categories.findIndex((c) => c.id === id);
   if (index === -1) return undefined;
 
-  const updated = { ...categories[index], name, description };
+  const updated = { ...categories[index], ...data };
   categories[index] = updated;
   return updated;
 }

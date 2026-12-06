@@ -1,4 +1,5 @@
 import * as categoriesRepository from '../repositories/categories.repository.js';
+import * as ticketsRepository from '../repositories/tickets.repository.js';
 import { AppError } from '../utils/AppError.js';
 
 export function getAll() {
@@ -24,5 +25,11 @@ export function update(id, data) {
 
 export function remove(id) {
   getById(id);
+
+  const ticketsInCategory = ticketsRepository.findByCategoryId(id);
+  if (ticketsInCategory.length > 0) {
+    throw new AppError('Cannot delete category with existing tickets', 409);
+  }
+
   categoriesRepository.remove(id);
 }
